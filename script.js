@@ -6,7 +6,24 @@ let previousValue = null;
 let operator = null;
 let resetNext = false;
 
+function formatOperator(op) {
+  switch (op) {
+    case '*': return '×';
+    case '/': return '÷';
+    default: return op;
+  }
+}
+
 function updateDisplay() {
+  if (operator !== null && previousValue !== null) {
+    const expression = resetNext
+      ? `${previousValue} ${formatOperator(operator)}`
+      : `${previousValue} ${formatOperator(operator)} ${currentInput}`;
+
+    display.textContent = expression;
+    return;
+  }
+
   display.textContent = currentInput;
 }
 
